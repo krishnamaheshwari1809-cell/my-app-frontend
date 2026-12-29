@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import Seo from '../components/Seo';
@@ -10,12 +10,10 @@ function Blog() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get(`${API_URL}/api/posts`)
-      .then((res) => {
-        setPosts(res.data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    axios
+      .get(`${API_URL}/api/posts`)
+      .then((res) => setPosts(Array.isArray(res.data) ? res.data : []))
+      .finally(() => setLoading(false));
   }, []);
 
   return (
@@ -32,26 +30,24 @@ function Blog() {
         ) : (
           <div style={styles.grid}>
             {posts.map((post) => (
-              <Link
-                key={post._id}
-                to={`/blog/${post._id}`}
-                style={{ textDecoration: 'none', color: 'inherit' }}
-              >
-                <div style={styles.card}>
-                  {post.image ? (
-                    <img src={post.image} alt={post.title} style={styles.img} />
-                  ) : (
-                    <div style={styles.imgPlaceholder}>📝</div>
-                  )}
-                  <div style={{ padding: '20px' }}>
-                    <p style={styles.date}>
-                      {new Date(post.createdAt).toLocaleDateString('en-IN', {
-                        day: 'numeric', month: 'long', year: 'numeric',
-                      })}
-                    </p>
-                    <h3 style={{ margin: '8px 0 12px', fontSize: '1.1rem' }}>{post.title}</h3>
-                    <p style={{ color: '#a1a1aa', fontSize: '0.9rem', lineHeight: 1.6 }}>{post.excerpt}</p>
-                  </div>
+              <Link key={post._id} to={`/blog/${post._id}`} style={styles.card}>
+                {post.image ? (
+                  <img src={post.image} alt={post.title} style={styles.image} />
+                ) : (
+                  <div style={styles.imgPlaceholder}>📝</div>
+                )}
+                <div style={{ padding: '20px' }}>
+                  <p style={styles.date}>
+                    {post.createdAt
+                      ? new Date(post.createdAt).toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })
+                      : 'Published'}
+                  </p>
+                  <h3 style={{ margin: '8px 0 12px', fontSize: '1.1rem' }}>{post.title}</h3>
+                  <p style={{ color: '#a1a1aa', fontSize: '0.9rem', lineHeight: 1.6 }}>{post.excerpt}</p>
                 </div>
               </Link>
             ))}
@@ -73,10 +69,13 @@ const styles = {
     border: '1px solid rgba(255,255,255,0.08)',
     borderRadius: '16px',
     overflow: 'hidden',
+    color: 'inherit',
+    textDecoration: 'none',
+    display: 'block',
     transition: 'transform 0.25s, border-color 0.25s',
     cursor: 'pointer',
   },
-  img: {
+  image: {
     width: '100%',
     height: '180px',
     objectFit: 'cover',

@@ -682,8 +682,13 @@ const Admin = () => {
                   </div>
                   {/* <div className="form-group" style={{ flex: 2 }}>
                     <label>Value</label>
+<<<<<<< HEAD
                     <input type="text" placeholder="e.g. +91 9953792977" value={link.value || ''} onChange={(e) => handleContactLinkChange(idx, 'value', e.target.value)} />
                   </div> */}
+=======
+                    {/* <input type="text" placeholder="e.g. +91 9953792977" value={link.value || ''} onChange={(e) => handleContactLinkChange(idx, 'value', e.target.value)} /> */}
+                  </div>
+>>>>>>> ac9443fca0a0e363808019d8aff6f4c706d4abbb
                   <button type="button" className="delete-btn" onClick={() => removeContactLink(idx)}>✕</button>
                 </div>
               ))}

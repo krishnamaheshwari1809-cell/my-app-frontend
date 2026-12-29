@@ -55,6 +55,8 @@ function Home() {
         <img src={heroBanner} alt="TechBuds Banner" className="hero-banner-bg" />
         <div className="hero-banner-overlay">
           <div className="container hero-content">
+            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            </div>
           </div>
         </div>
       </section>
