@@ -680,10 +680,10 @@ const Admin = () => {
                     <label>Label</label>
                     <input type="text" placeholder="e.g. WhatsApp" value={link.label || ''} onChange={(e) => handleContactLinkChange(idx, 'label', e.target.value)} />
                   </div>
-                  <div className="form-group" style={{ flex: 2 }}>
+                  {/* <div className="form-group" style={{ flex: 2 }}>
                     <label>Value</label>
                     <input type="text" placeholder="e.g. +91 9953792977" value={link.value || ''} onChange={(e) => handleContactLinkChange(idx, 'value', e.target.value)} />
-                  </div>
+                  </div> */}
                   <button type="button" className="delete-btn" onClick={() => removeContactLink(idx)}>✕</button>
                 </div>
               ))}
