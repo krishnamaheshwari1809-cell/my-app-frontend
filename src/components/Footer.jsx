@@ -10,9 +10,9 @@ function Footer() {
         </div>
 
         <div style={styles.contactBlock}>
-          <a href="mailto:krishnamaheshwari597@gmail.com" style={styles.contactLink}>
+          {/* <a href="mailto:krishnamaheshwari597@gmail.com" style={styles.contactLink}>
             📧 krishnamaheshwari597@gmail.com
-          </a>
+          </a> */}
           {/* <a href="tel:+919953792977" style={styles.contactLink}>
             📞 +91 9953792977
           </a> */}
